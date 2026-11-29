@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw. Screenshots of the panel help.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Extension version, OpenChamber version, cswap version (`cswap --version`), OS
+      placeholder: "0.1.0, OpenChamber 2.8.0, cswap 1.2.0, macOS 27"
+    validations:
+      required: true
+  - type: textarea
+    id: history
+    attributes:
+      label: History
+      description: The last lines of the History section in the panel (no emails there, but check before pasting).
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before posting
+      options:
+        - label: I removed tokens, emails and other personal data from this report.
+          required: true

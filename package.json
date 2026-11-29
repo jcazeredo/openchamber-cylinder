@@ -1,0 +1,80 @@
+{
+  "name": "cylinder",
+  "version": "0.1.0",
+  "description": "OpenChamber extension: rotates Claude accounts through cswap, keeping a per-account 5h/weekly reserve and switching by priority before an account runs out.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Julio Cesar de Azeredo",
+  "homepage": "https://github.com/jcazeredo/openchamber-cylinder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jcazeredo/openchamber-cylinder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jcazeredo/openchamber-cylinder/issues"
+  },
+  "keywords": [
+    "openchamber",
+    "openchamber-extension",
+    "opencode",
+    "claude",
+    "claude-code",
+    "cswap",
+    "rate-limit",
+    "account-switcher"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "verify": "npm run check && npm run build && npm test && node scripts/check-package.mjs"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.7.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "cylinder",
+        "name": "Cylinder",
+        "icon": "icon.svg",
+        "entry": "panel/index.html",
+        "mobile": true
+      },
+      "page": true,
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "keepRunning": true,
+        "provides": [
+          "quota"
+        ],
+        "permissions": {
+          "exec": [
+            "cswap"
+          ]
+        }
+      },
+      "quota": {
+        "providers": []
+      },
+      "opencodePlugin": "plugin",
+      "statusSection": {
+        "entry": "status/index.html",
+        "title": "Cylinder",
+        "height": 160,
+        "defaultExpanded": true
+      }
+    }
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}

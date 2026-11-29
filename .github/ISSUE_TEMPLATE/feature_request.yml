@@ -1,0 +1,15 @@
+name: Feature request
+description: An idea to make account rotation better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What situation are you in, and what goes wrong today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
